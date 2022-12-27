@@ -109,5 +109,24 @@ sq.create_date as '作成日',
 sq.modify_date as '変更日' 
 FROM sys.sequences as sq`
 
+# 統計情報の更新状況の確認 <br>
+`SELECT
+    so.name
+    , ss.name
+    , ss.auto_created
+    , ss.user_created
+    , ss.no_recompute
+    , STATS_DATE(ss.object_id, ss.stats_id)
+FROM
+    sys.objects AS so
+    LEFT JOIN
+        sys.stats AS ss
+    ON
+        ss.object_id = so.object_id
+WHERE
+    type = ‘U’
+ORDER BY
+    so.name`
+
 
 
